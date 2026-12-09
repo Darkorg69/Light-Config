@@ -1,7 +1,7 @@
 package darkorg.lightconfig.forge.network;
 
 import darkorg.lightconfig.common.LightConfig;
-import darkorg.lightconfig.forge.network.packets.ForgeClientBoundPacketHandler;
+import darkorg.lightconfig.forge.network.packets.ForgePacketHandler;
 import darkorg.lightconfig.forge.network.packets.client.SyncDataS2CForgePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,16 +19,21 @@ public abstract class ForgePackets {
             .simpleChannel();
 
     private static int id = 0;
+    private static boolean registered;
 
     private static int id() {
         return id++;
     }
 
     public static void initServerToClientPackets() {
+        if (registered) {
+            return;
+        }
+        registered = true;
         INSTANCE.messageBuilder(SyncDataS2CForgePacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
                 .decoder(SyncDataS2CForgePacket::new)
                 .encoder(SyncDataS2CForgePacket::encode)
-                .consumerMainThread(ForgeClientBoundPacketHandler::receiveSyncData)
+                .consumerMainThread(ForgePacketHandler::receiveSyncData)
                 .add();
     }
 
