@@ -6,8 +6,8 @@
 [![](https://jitpack.io/v/Darkorg69/Light-Config.svg)](https://jitpack.io/#Darkorg69/Light-Config)
 [![GitHub License](https://img.shields.io/github/license/darkorg69/Light-Config)](https://github.com/Darkorg69/Light-Config?tab=MIT-1-ov-file)
 
-[![Modrinth Downloads](https://img.shields.io/modrinth/dt/light-config?logo=modrinth)](https://modrinth.com/mod/light-config)
 [![CurseForge Downloads](https://img.shields.io/curseforge/dt/1783159?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/light-config)
+[![Modrinth Downloads](https://img.shields.io/modrinth/dt/light-config?logo=modrinth)](https://modrinth.com/mod/light-config)
 
 A lightweight, cross-platform configuration library for Minecraft.
 
