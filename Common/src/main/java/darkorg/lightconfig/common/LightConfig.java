@@ -6,14 +6,15 @@ import darkorg.lightconfig.common.platform.Services;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class LightConfig {
     public static final String MOD_ID = "lightconfig";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    private static final List<ModConfig> CONFIGS = new ArrayList<>();
+    // Forge constructs mods in parallel. Multiple mods register configs from their constructors,
+    // so this list must be safe for concurrent add/iteration.
+    private static final List<ModConfig> CONFIGS = new CopyOnWriteArrayList<>();
 
     public static void register(ModConfig pSpec) {
         switch (pSpec.getConfigType()) {
@@ -33,7 +34,7 @@ public final class LightConfig {
     }
 
     public static List<ModConfig> getConfigs() {
-        return Collections.unmodifiableList(CONFIGS);
+        return List.copyOf(CONFIGS);
     }
 
     public static void init() {
