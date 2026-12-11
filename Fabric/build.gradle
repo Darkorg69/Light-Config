@@ -99,13 +99,13 @@ tasks.named('assemble') {
 publishing {
     publications {
         common(MavenPublication) {
-            groupId = 'com.github.darkorg69.lightconfig'
+            groupId = 'com.github.Darkorg69.Light-Config'
             artifactId = 'lightconfig-common'
             artifact tasks.named('commonJar')
             artifact tasks.named('commonSourcesJar')
         }
         fabric(MavenPublication) {
-            groupId = 'com.github.darkorg69.lightconfig'
+            groupId = 'com.github.Darkorg69.Light-Config'
             artifactId = 'lightconfig-fabric'
             artifact tasks.named('remapJar')
             artifact tasks.named('fabricSourcesJar')

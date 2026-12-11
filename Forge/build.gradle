@@ -73,7 +73,7 @@ tasks.matching { it.name == 'reobfJar' }.configureEach {
 publishing {
     publications {
         forge(MavenPublication) {
-            groupId = 'com.github.darkorg69.lightconfig'
+            groupId = 'com.github.Darkorg69.Light-Config'
             artifactId = 'lightconfig-forge'
             artifact tasks.named('reobfJar')
             artifact tasks.named('sourcesJar')

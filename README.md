@@ -3,11 +3,11 @@
 <p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt=""></p>
 
 # Light Config
-[![](https://jitpack.io/v/Darkorg69/LightConfig.svg)](https://jitpack.io/#Darkorg69/LightConfig)
-[![GitHub License](https://img.shields.io/github/license/darkorg69/lightconfig)](https://github.com/Darkorg69/LightConfig?tab=MIT-1-ov-file)
+[![](https://jitpack.io/v/Darkorg69/Light-Config.svg)](https://jitpack.io/#Darkorg69/Light-Config)
+[![GitHub License](https://img.shields.io/github/license/darkorg69/Light-Config)](https://github.com/Darkorg69/Light-Config?tab=MIT-1-ov-file)
 
-[![Modringth Downloads](https://img.shields.io/modrinth/dt/HuD688dY?logo=modrinth)](https://modrinth.com/mod/lightconfig)
-[![CurseForge Downloads](https://img.shields.io/curseforge/dt/1783159?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/lightconfig)
+[![Modrinth Downloads](https://img.shields.io/modrinth/dt/light-config?logo=modrinth)](https://modrinth.com/mod/light-config)
+[![CurseForge Downloads](https://img.shields.io/curseforge/dt/1783159?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/light-config)
 
 A lightweight, cross-platform configuration library for Minecraft.
 
@@ -31,7 +31,7 @@ I built it as a shared code library for my mods, but I decided to share it so ot
 ## 💡 FAQ's
 
 **Q:** Experiencing bugs/issues while using the mod?  
-**A:** Please, submit your bug/issue report [here](https://github.com/darkorg69/lightconfig/issues).
+**A:** Please, submit your bug/issue report [here](https://github.com/darkorg69/Light-Config/issues).
 
 **Q:** Can I include this mod in my modpack?  
 **A:** Yes!
@@ -40,4 +40,4 @@ I built it as a shared code library for my mods, but I decided to share it so ot
 
 ## 🧑‍💻 Information for Mod Developers
 
-To learn how to setup and use this library for your mod see the [GitHub wiki](https://github.com/darkorg69/lightconfig/wiki).
+To learn how to setup and use this library for your mod see the [GitHub wiki](https://github.com/darkorg69/Light-Config/wiki).
