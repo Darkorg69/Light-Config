@@ -31,7 +31,7 @@ public final class ModEvents {
     public static void onServerStarting(MinecraftServer pServer) {
         Path worldDirectory = pServer.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         Path worldConfigDirectory = worldDirectory.resolve("serverconfig");
-        Path defaultConfigDirectory = Services.PLATFORM_HELPER.getDefaultConfigDirectory();
+        Path defaultConfigDirectory = Services.PLATFORM_HELPER.getDefaultConfigDir();
 
         if (!WATCHED_SERVER_DIRECTORIES.isEmpty()) {
             for (Path directory : WATCHED_SERVER_DIRECTORIES) {
@@ -146,10 +146,12 @@ public final class ModEvents {
         LightConfig.LOGGER.info("Reloaded '{}' and synced to {} player(s)", pSpec.getFileName(), sent);
     }
 
-    public static void onPlayReady(ServerGamePacketListenerImpl pServerGamePacketListener, MinecraftServer pMinecraftServer) {
+    public static void onJoin(ServerGamePacketListenerImpl pServerGamePacketListener, MinecraftServer pMinecraftServer) {
         ServerPlayer serverPlayer = pServerGamePacketListener.getPlayer();
 
-        pMinecraftServer.execute(() -> sendServerConfigsTo(serverPlayer));
+        pMinecraftServer.execute(() -> {
+            sendServerConfigsTo(serverPlayer);
+        });
     }
 
     public static void sendServerConfigsTo(ServerPlayer pServerPlayer) {

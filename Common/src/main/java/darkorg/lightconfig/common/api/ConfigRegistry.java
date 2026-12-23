@@ -1,7 +1,10 @@
 package darkorg.lightconfig.common.api;
 
+import darkorg.lightconfig.common.LightConfig;
+import darkorg.lightconfig.common.impl.AbstractModConfig;
 import darkorg.lightconfig.common.impl.ClientConfig;
 import darkorg.lightconfig.common.impl.ServerConfig;
+import darkorg.lightconfig.common.platform.Services;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.function.Consumer;
@@ -34,6 +37,26 @@ public final class ConfigRegistry {
         T holder = pFactory.apply(builder);
         String finalFileName = ensureSuffix(pFileName, "server");
         return Pair.of(holder, new ServerConfig(pModId, finalFileName, builder.getValues()));
+    }
+
+    public static void registerClientConfig(ModConfig pSpec) {
+        if (pSpec.getConfigType() != ConfigType.CLIENT) {
+            throw new IllegalArgumentException("Expected CLIENT config type, got: " + pSpec.getConfigType());
+        }
+        if (pSpec instanceof AbstractModConfig baseSpec) {
+            baseSpec.setConfigPath(Services.PLATFORM_HELPER.getConfigDir().resolve(pSpec.getModId()).resolve(pSpec.getFileName() + ".toml"));
+        }
+        pSpec.load();
+        LightConfig.registerSpec(pSpec);
+        LightConfig.LOGGER.debug("Registered client config: {}", pSpec.getFileName());
+    }
+
+    public static void registerServerConfig(ModConfig pSpec) {
+        if (pSpec.getConfigType() != ConfigType.SERVER) {
+            throw new IllegalArgumentException("Expected SERVER config type, got: " + pSpec.getConfigType());
+        }
+        LightConfig.registerSpec(pSpec);
+        LightConfig.LOGGER.debug("Registered server config: {}", pSpec.getFileName());
     }
 
     private static String ensureSuffix(String pFileName, String pSuffix) {

@@ -11,5 +11,7 @@ public interface IPlatformHelper {
         return isDevelopmentEnvironment() ? "development" : "production";
     }
 
-    Path getDefaultConfigDirectory();
+    Path getConfigDir();
+
+    Path getDefaultConfigDir();
 }

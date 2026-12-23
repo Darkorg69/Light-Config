@@ -17,7 +17,12 @@ public final class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public Path getDefaultConfigDirectory() {
+    public Path getConfigDir() {
+        return FabricLoader.getInstance().getConfigDir();
+    }
+
+    @Override
+    public Path getDefaultConfigDir() {
         return FabricLoader.getInstance().getGameDir().resolve("defaultconfigs");
     }
 }

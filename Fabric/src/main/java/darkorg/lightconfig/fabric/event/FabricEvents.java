@@ -8,7 +8,7 @@ public abstract class FabricEvents {
     public static void init() {
         onServerStarting();
         onServerStopping();
-        onPlayReady();
+        onJoin();
     }
 
     private static void onServerStarting() {
@@ -19,7 +19,9 @@ public abstract class FabricEvents {
         ServerLifecycleEvents.SERVER_STOPPING.register(ModEvents::onServerStopping);
     }
 
-    private static void onPlayReady() {
-        ServerPlayConnectionEvents.JOIN.register((pServerGamePacketListener, pPacketSender, pMinecraftServer) -> ModEvents.onPlayReady(pServerGamePacketListener, pMinecraftServer));
+    private static void onJoin() {
+        ServerPlayConnectionEvents.JOIN.register((pServerGamePacketListener, pPacketSender, pMinecraftServer) -> {
+            ModEvents.onJoin(pServerGamePacketListener, pMinecraftServer);
+        });
     }
 }

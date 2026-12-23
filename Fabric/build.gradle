@@ -3,16 +3,11 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-${minecraft_version}-fabric"
-}
-
-repositories {
-    maven { url = "https://maven.terraformersmc.com/releases/" }
+    archivesName = "light-config-${mod_version}-fabric-${minecraft_version}"
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-
     mappings loom.layered() {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
@@ -21,12 +16,18 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-    implementation "com.electronwill.night-config:toml:3.6.4"
-    include "com.electronwill.night-config:toml:3.6.4"
-    include "com.electronwill.night-config:core:3.6.4"
+    implementation "com.electronwill.night-config:toml:${nightconfig_version}"
+    include "com.electronwill.night-config:toml:${nightconfig_version}"
+    include "com.electronwill.night-config:core:${nightconfig_version}"
 
-    modApi("com.terraformersmc:modmenu:7.2.2") {
-        exclude(module: "fabric-api")
+    // Development runtime mods (not published or bundled).
+    modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") {
+        transitive = false
+    }
+    modLocalRuntime "maven.modrinth:jade:${jade_version_fabric}"
+    modLocalRuntime "net.mezzdev.config:mezz_config-1.21.1-fabric:${mezzconfig_version}"
+    modLocalRuntime("com.terraformersmc:modmenu:${modmenu_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
     }
 }
 
@@ -35,13 +36,13 @@ loom {
         client {
             client()
             getDisplayName().set("Client")
-            getGenerateRunConfig().set(true);
+            getGenerateRunConfig().set(true)
             getRunDirectory().set(getProject().file("run"))
         }
         server {
             server()
             getDisplayName().set("Server")
-            getGenerateRunConfig().set(true);
+            getGenerateRunConfig().set(true)
             getRunDirectory().set(getProject().file("run"))
         }
     }
@@ -50,7 +51,10 @@ loom {
 sourceSets {
     main {
         java { srcDir '../Common/src/main/java' }
-        resources { srcDir '../Common/src/main/resources' }
+        resources {
+            srcDir '../Common/src/main/resources'
+            exclude '.cache/**'
+        }
     }
 }
 
@@ -61,52 +65,57 @@ processResources {
     from(rootProject.file("LICENSING.md"))
 }
 
-def commonLibs = rootProject.layout.buildDirectory.dir("libs/common")
+tasks.withType(JavaExec).configureEach {
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    })
+}
+
 def fabricLibs = rootProject.layout.buildDirectory.dir("libs/fabric")
+def commonLibs = rootProject.layout.buildDirectory.dir("libs/common")
 
 remapJar {
     destinationDirectory.set(fabricLibs)
 }
 
-// Fabric sources
 tasks.register('fabricSourcesJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-fabric"
+    archiveBaseName = "light-config-${mod_version}-fabric-${minecraft_version}"
     archiveClassifier = 'sources'
     destinationDirectory.set(fabricLibs)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from sourceSets.main.allSource
 }
 
-// Common artifacts (normal + sources)
 tasks.register('commonJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveBaseName = "light-config-${mod_version}-common-${minecraft_version}"
     destinationDirectory.set(commonLibs)
     from(sourceSets.main.output) {
         include 'darkorg/lightconfig/common/**'
     }
 }
+
 tasks.register('commonSourcesJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveBaseName = "light-config-${mod_version}-common-${minecraft_version}"
     archiveClassifier = 'sources'
     destinationDirectory.set(commonLibs)
     from fileTree('../Common/src/main/java')
 }
 
 tasks.named('assemble') {
-    dependsOn 'fabricSourcesJar'
-    dependsOn 'commonJar', 'commonSourcesJar'
+    dependsOn 'fabricSourcesJar', 'commonJar', 'commonSourcesJar'
 }
 
 publishing {
     publications {
         common(MavenPublication) {
             groupId = 'com.github.darkorg69.lightconfig'
-            artifactId = 'lightconfig-common'
+            artifactId = 'light-config-common'
             artifact tasks.named('commonJar')
             artifact tasks.named('commonSourcesJar')
         }
         fabric(MavenPublication) {
             groupId = 'com.github.darkorg69.lightconfig'
-            artifactId = 'lightconfig-fabric'
+            artifactId = 'light-config-fabric'
             artifact tasks.named('remapJar')
             artifact tasks.named('fabricSourcesJar')
         }
