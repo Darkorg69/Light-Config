@@ -4,7 +4,6 @@ import darkorg.lightconfig.common.api.ModConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -13,29 +12,29 @@ import java.util.Map;
 
 public record ConfigSyncData(String modId, String fileName, Map<String, Object> values) {
     public static ConfigSyncData fromNBT(CompoundTag pTag) {
-        String modId = pTag.getString("modId");
-        String fileName = pTag.contains("fileName") ? pTag.getString("fileName") : "";
+        String modId = pTag.getStringOr("modId", "");
+        String fileName = pTag.contains("fileName") ? pTag.getStringOr("fileName", "") : "";
         Map<String, Object> values = new LinkedHashMap<>();
 
-        ListTag list = pTag.getList("values", Tag.TAG_COMPOUND);
+        ListTag list = pTag.getListOrEmpty("values");
         for (int index = 0; index < list.size(); index++) {
-            CompoundTag entryTag = list.getCompound(index);
-            String key = entryTag.getString("key");
-            String type = entryTag.getString("type");
+            CompoundTag entryTag = list.getCompoundOrEmpty(index);
+            String key = entryTag.getStringOr("key", "");
+            String type = entryTag.getStringOr("type", "");
 
             Object value;
             switch (type) {
-                case "boolean" -> value = entryTag.getBoolean("value");
-                case "integer" -> value = entryTag.getInt("value");
-                case "long" -> value = entryTag.getLong("value");
-                case "double" -> value = entryTag.getDouble("value");
-                case "float" -> value = (float) entryTag.getDouble("value");
-                case "string", "enum" -> value = entryTag.getString("value");
+                case "boolean" -> value = entryTag.getBooleanOr("value", false);
+                case "integer" -> value = entryTag.getIntOr("value", 0);
+                case "long" -> value = entryTag.getLongOr("value", 0L);
+                case "double" -> value = entryTag.getDoubleOr("value", 0.0D);
+                case "float" -> value = (float) entryTag.getDoubleOr("value", 0.0D);
+                case "string", "enum" -> value = entryTag.getStringOr("value", "");
                 case "list_string" -> {
-                    ListTag stringList = entryTag.getList("value", Tag.TAG_STRING);
+                    ListTag stringList = entryTag.getListOrEmpty("value");
                     List<String> parsedList = new ArrayList<>();
                     for (int i = 0; i < stringList.size(); i++) {
-                        parsedList.add(stringList.getString(i));
+                        parsedList.add(stringList.getStringOr(i, ""));
                     }
                     value = parsedList;
                 }

@@ -11,7 +11,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 public final class LightConfigNeoForge {
     public LightConfigNeoForge(IEventBus pModEventBus, ModContainer pModContainer) {
         LightConfig.init();
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             LightConfig.initClient();
         } else {
             LightConfig.initServer();

@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 public class FabricPackets {
     public static void registerPayloadTypes() {
-        PayloadTypeRegistry.playS2C().register(SyncDataS2CPayload.TYPE, SyncDataS2CPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncDataS2CPayload.TYPE, SyncDataS2CPayload.STREAM_CODEC);
     }
 
     public static void registerS2CPackets() {
